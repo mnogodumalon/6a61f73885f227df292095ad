@@ -19,6 +19,7 @@ import PublicFormBestellungen from '@/pages/public/PublicForm_Bestellungen';
 // <public:imports>
 // </public:imports>
 // <custom:imports>
+const NeueBestellungPage = lazy(() => import('@/pages/intents/NeueBestellungPage'));
 // </custom:imports>
 
 export default function App() {
@@ -43,6 +44,7 @@ export default function App() {
                 <Route path="bestellungen/:id" element={<BestellungenDetailPage />} />
                 <Route path="admin" element={<AdminPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/neue-bestellung" element={<Suspense fallback={null}><NeueBestellungPage /></Suspense>} />
                 {/* </custom:routes> */}
               </Route>
             </Routes>
