@@ -102,6 +102,10 @@
   --z-scrim: 20;     /* mobile sidebar backdrop             */
   --z-sidebar: 30;   /* sidebar                             */
   --z-chrome: 40;    /* top bar, header menus, chat widget  */
+  --z-header: 45;    /* la-header-bar: ÜBER dem Drawer (40, DOM-später!), da
+                        die geslotteten Menü-Panels (Apps/Profil) im Header-
+                        Stacking-Context leben und sonst UNTER dem Drawer
+                        aufgehen; UNTER --z-overlay, damit Dialoge ihn decken */
   --z-overlay: 50;   /* dialogs, drawers, record overlay    */
   --z-lightbox: 60;  /* media lightbox (above overlays)     */
   --z-drag: 100;     /* drag ghost (above everything)       */
@@ -236,10 +240,23 @@ body {
 }
 la-header-bar-widget {
   grid-area: top;
-  z-index: var(--z-chrome);
+  /* NICHT --z-chrome (40): der Drawer hat auf Desktop ebenfalls z 40 und
+   * steht im DOM später — bei Gleichstand malt er ÜBER die Menü-Panels,
+   * die im Header-Subtree leben („Panel öffnet unter dem Drawer"). */
+  z-index: var(--z-header);
 }
 la-drawer {
   grid-area: left;
+}
+/* Vertrag der Widget-Suite: Der Drawer liegt IMMER unter der Header-Bar
+ * (die Menü-Panels des Headers legen sich über die Drawer-Spalte). Auf
+ * Desktop gilt das schon (40 < 45); mobil gibt der Drawer sich selbst
+ * z 50 und läge über unserem abgesenkten Header — auf 44 gekappt bleibt
+ * er über dem Content, unter Header (45) und unter Dialogen (50). */
+@media (max-width: 767.98px) {
+  la-drawer[data-overlay] {
+    z-index: 44;
+  }
 }
 
 /* Desktop: Der Drawer ist Grid-Item der "left"-Area. Sein
