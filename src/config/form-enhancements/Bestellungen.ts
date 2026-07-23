@@ -11,7 +11,7 @@ export const formEnhancements: FormEnhancements = {
     'status': { kind: 'lookup', key: 'offen', label: 'Offen' },
   },
   computed: {
-    '_bestellsumme_gesamt': (fields, ctx) => ctx.sumOver('gerichte', it => Number(it.fields.preis ?? 0)),
+    '_bestellsumme_gesamt': (_fields, ctx) => ctx.sumOver('gerichte', it => Number(it.fields.preis ?? 0)),
   },
 };
 

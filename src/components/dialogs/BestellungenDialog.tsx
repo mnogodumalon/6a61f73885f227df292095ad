@@ -353,7 +353,7 @@ export function BestellungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="teilnehmer">Teilnehmer <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="teilnehmer"
-          placeholder="Teilnehmer wählen"
+          placeholder=""
           items={teilnehmerListAll.map(r => ({
             id: r.record_id,
             label: String(r.fields.vorname ?? r.record_id),
@@ -375,7 +375,7 @@ export function BestellungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="gerichte">Gerichte <span className="text-destructive" aria-hidden="true">*</span></Label>
         <MultiCombobox
           id="gerichte"
-          placeholder="Gerichte aus dem Menü wählen"
+          placeholder=""
           items={speisekarteListAll.map(r => ({
             id: r.record_id,
             label: String(r.fields.gericht_name ?? r.record_id),
@@ -397,7 +397,7 @@ export function BestellungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="bestelldatum">Bestelldatum <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="bestelldatum"
-          placeholder="Wann wurde bestellt?"
+          placeholder=""
           mode="datetime"
           value={fields.bestelldatum ?? null}
           onChange={v => setFields(f => ({ ...f, bestelldatum: v ?? undefined }))}
@@ -413,7 +413,7 @@ export function BestellungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="anmerkung">Anmerkung zur Bestellung</Label>
         <Textarea
           id="anmerkung"
-          placeholder="Spezielle Wünsche, Änderungen..."
+          placeholder=""
           value={fields.anmerkung ?? ''}
           onChange={e => setFields(f => ({ ...f, anmerkung: e.target.value }))}
           rows={3}

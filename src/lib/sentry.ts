@@ -2,7 +2,7 @@ import * as Sentry from '@sentry/react';
 
 const DSN = "https://a0a6a937e751b39ecf7303042f45cd6e@sentry.livinglogic.de/42";
 const ENVIRONMENT = "dashboard-6a61f73885f227df292095ad";
-const RELEASE = "0.0.248";
+const RELEASE = "0.0.249";
 const APPGROUP_ID = "6a61f73885f227df292095ad";
 
 if (DSN) {

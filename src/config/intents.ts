@@ -14,8 +14,8 @@
  *   // </custom:intent-imports>
  *   …
  *   // <custom:intents>
- *   { path: '/intents/neue-buchung', label: 'Neue Buchung', icon: IconCalendarPlus, description: 'Buchung in 3 Schritten anlegen' },
- *   // </custom:intents>
+  { path: '/intents/neue-bestellung', label: 'Neue Bestellung', icon: IconShoppingCart, description: 'Teilnehmer auswählen, Gerichte wählen und Bestellung aufgeben' },
+  // </custom:intents>
  */
 import type { ComponentType } from 'react';
 

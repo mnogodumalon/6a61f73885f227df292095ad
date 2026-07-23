@@ -266,7 +266,7 @@ export function TeilnehmerDialog({ open, onClose, onSubmit, defaultValues, recor
         <Label htmlFor="vorname">Vorname <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="vorname"
-          placeholder="z. B. Max"
+          placeholder=""
           value={fields.vorname ?? ''}
           onChange={e => setFields(f => ({ ...f, vorname: e.target.value }))}
           required
@@ -281,7 +281,7 @@ export function TeilnehmerDialog({ open, onClose, onSubmit, defaultValues, recor
         <Label htmlFor="nachname">Nachname <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="nachname"
-          placeholder="z. B. Müller"
+          placeholder=""
           value={fields.nachname ?? ''}
           onChange={e => setFields(f => ({ ...f, nachname: e.target.value }))}
           required
@@ -296,7 +296,7 @@ export function TeilnehmerDialog({ open, onClose, onSubmit, defaultValues, recor
         <Label htmlFor="bemerkung">Bemerkung</Label>
         <Textarea
           id="bemerkung"
-          placeholder="Allergien, Diät-Wünsche, Hinweise..."
+          placeholder=""
           value={fields.bemerkung ?? ''}
           onChange={e => setFields(f => ({ ...f, bemerkung: e.target.value }))}
           rows={3}

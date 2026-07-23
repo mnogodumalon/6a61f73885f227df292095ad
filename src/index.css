@@ -208,13 +208,43 @@
  * 23.07.2026 ist er auf Desktop eine In-Flow-Spalte (z 40 nur für den
  * Hover-Peek) und mobil ein Fixed-Overlay (z 50) — beides liegt korrekt
  * unter unseren Dialogen bzw. bewusst über dem Header. */
+/* App-Frame-Grid — offizielles Host-Layout laut Widget-Team: der body
+ * spannt die Areas top (Header), left (Drawer), center (Content) auf.
+ * min-height lässt die 1fr-Zeile den Viewport füllen; der Seitenhintergrund
+ * wandert vom früheren Layout-Wrapper hierher. #root und der Layout-Wrapper
+ * sind display:contents, damit die Chrome-Elemente direkte Grid-Items sind. */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--background);
+  display: grid;
+  gap: 0;
+  grid-template-areas: "top top top" "left center right" "bottom bottom bottom";
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) max-content;
+  grid-template-rows: auto 1fr auto;
+}
+#root {
+  display: contents;
+}
+/* Direktkinder ohne eigene Zuordnung (öffentliche Seiten außerhalb des
+ * Layouts) gehören in die Mitte; fixed-positionierte Portale sind ohnehin
+ * aus dem Fluss. Auf dem display:contents-Layout-Wrapper ist grid-area
+ * wirkungslos — die Regel trifft also nur echte Boxen. */
+#root > * {
+  grid-area: center;
+}
 la-header-bar-widget {
+  grid-area: top;
   z-index: var(--z-chrome);
 }
+la-drawer {
+  grid-area: left;
+}
 
-/* Desktop: Der Drawer sitzt in der Flex-Zeile des Layouts. Sein
- * :host{height:100%} kollabiert ohne definite Parent-Höhe zu 0 und
- * unterbindet das Flex-Stretching — height:auto (Host-Style schlägt
+/* Desktop: Der Drawer ist Grid-Item der "left"-Area. Sein
+ * :host{height:100%} kollabiert ohne definite Track-Höhe zu 0 und
+ * unterbindet das Grid-Stretching — height:auto (Host-Style schlägt
  * :host) lässt ihn auf Zeilenhöhe strecken. Mobil NICHT überschreiben:
  * dort ist er ein Fixed-Overlay mit height:100dvh. */
 @media (min-width: 768px) {
@@ -223,27 +253,15 @@ la-header-bar-widget {
   }
 }
 
-/* Pre-Upgrade (Loader noch nicht geladen): Header-Platzhalter hält die
- * Höhe (Werte = placeholderStyle des Widgets). Der Drawer reserviert ab
- * md seine Spaltenbreite (In-Flow-Vertrag: er verdrängt den Content
- * selbst), damit die Seite beim Upgrade nicht springt; sein geslotteter
- * Inhalt bleibt via visibility unsichtbar statt als rohes Light-DOM zu
- * flackern. Mobil (Fixed-Overlay) nimmt er vor dem Upgrade keinen Platz. */
-la-header-bar-widget:not(:defined) {
-  display: block;
-  min-height: 77px;
-  background: #fff;
-  border-bottom: 1px solid #e5e7eb;
-}
+/* Pre-Upgrade-Platzhalter (CLS-Schutz) kommen von den OFFIZIELLEN
+ * Placeholder-Assets der Library (in index.html eingebunden): Header-Höhe
+ * und Drawer-Spaltenbreite inkl. des persistierten Collapse-Zustands aus
+ * localStorage. Hier nur die Ergänzung, die das offizielle CSS auslässt:
+ * den geslotteten Light-DOM-Inhalt bis zum Upgrade unsichtbar halten
+ * (visibility erhält die reservierte Box) und mobil — wo der fertige
+ * Drawer ein Fixed-Overlay ohne Footprint ist — gar keinen Platz nehmen. */
 la-drawer:not(:defined) {
   visibility: hidden;
-}
-@media (min-width: 768px) {
-  la-drawer:not(:defined) {
-    display: block;
-    width: var(--la-drawer-w, 364px);
-    min-width: var(--la-drawer-w, 364px);
-  }
 }
 @media (max-width: 767.98px) {
   la-drawer:not(:defined) {

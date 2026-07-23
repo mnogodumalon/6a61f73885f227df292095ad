@@ -290,7 +290,7 @@ export function SpeisekarteDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="gericht_name">Name des Gerichts <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="gericht_name"
-          placeholder="z. B. Spaghetti Carbonara"
+          placeholder=""
           value={fields.gericht_name ?? ''}
           onChange={e => setFields(f => ({ ...f, gericht_name: e.target.value }))}
           required
@@ -383,7 +383,7 @@ export function SpeisekarteDialog({ open, onClose, onSubmit, defaultValues, reco
           type="number"
           step="any"
           {...numberInputProps(formEnhancements, 'preis')}
-          placeholder="z. B. 12,50"
+          placeholder=""
           value={fields.preis !== undefined ? fields.preis : (computedValues['preis'] ?? '')}
           onChange={e => setFields(f => ({ ...f, preis: clampNumberValue(formEnhancements, 'preis', e.target.value) }))}
         />
@@ -397,7 +397,7 @@ export function SpeisekarteDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="beschreibung">Beschreibung</Label>
         <Textarea
           id="beschreibung"
-          placeholder="Zutaten, Geschmacksprofil, Besonderheiten..."
+          placeholder=""
           value={fields.beschreibung ?? ''}
           onChange={e => setFields(f => ({ ...f, beschreibung: e.target.value }))}
           rows={3}

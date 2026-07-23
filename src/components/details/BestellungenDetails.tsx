@@ -23,7 +23,7 @@ export function BestellungenDetails({
   teilnehmerList,
   onOpenTeilnehmer,
   speisekarteList,
-  onOpenSpeisekarte,
+  onOpenSpeisekarte: _onOpenSpeisekarte,
 }: BestellungenDetailsProps) {
   const teilnehmerTarget = teilnehmerList.find(r => r.record_id === extractRecordId(record.fields.teilnehmer));
   return (
