@@ -1,0 +1,21 @@
+{
+  "SpeisekarteDialog.tsx": {
+    "gericht_name": "z. B. Spaghetti Carbonara",
+    "kategorie": "Kategorie wählen",
+    "preis": "z. B. 12,50",
+    "beschreibung": "Zutaten, Geschmacksprofil, Besonderheiten...",
+    "hinweise": "Allergene und Diätangaben"
+  },
+  "TeilnehmerDialog.tsx": {
+    "vorname": "z. B. Max",
+    "nachname": "z. B. Müller",
+    "bemerkung": "Allergien, Diät-Wünsche, Hinweise..."
+  },
+  "BestellungenDialog.tsx": {
+    "teilnehmer": "Teilnehmer wählen",
+    "gerichte": "Gerichte aus dem Menü wählen",
+    "bestelldatum": "Wann wurde bestellt?",
+    "anmerkung": "Spezielle Wünsche, Änderungen...",
+    "status": "z. B. Offen, Bestätigt"
+  }
+}

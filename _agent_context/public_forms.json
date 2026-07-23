@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "forms": [
+    {
+      "entity": "speisekarte",
+      "app_id": "6a61f71df02c6f210ee18862",
+      "path": "/rest/apps/6a61f71df02c6f210ee18862/records",
+      "allowed_fields": [
+        "gericht_name",
+        "kategorie",
+        "preis",
+        "beschreibung",
+        "hinweise"
+      ],
+      "pow": true,
+      "pow_difficulty": 50000,
+      "title": "Speisekarte — Formular"
+    },
+    {
+      "entity": "teilnehmer",
+      "app_id": "6a61f722d7bf4988eb5598bd",
+      "path": "/rest/apps/6a61f722d7bf4988eb5598bd/records",
+      "allowed_fields": [
+        "vorname",
+        "nachname",
+        "bemerkung"
+      ],
+      "pow": true,
+      "pow_difficulty": 50000,
+      "title": "Teilnehmer — Formular"
+    },
+    {
+      "entity": "bestellungen",
+      "app_id": "6a61f723e17489ccf71788e5",
+      "path": "/rest/apps/6a61f723e17489ccf71788e5/records",
+      "allowed_fields": [
+        "gerichte",
+        "bestelldatum",
+        "anmerkung",
+        "status"
+      ],
+      "pow": true,
+      "pow_difficulty": 50000,
+      "title": "Bestellungen — Formular"
+    }
+  ]
+}

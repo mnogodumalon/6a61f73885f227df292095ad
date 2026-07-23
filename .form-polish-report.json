@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "Speisekarte": {
+      "placeholders_set": 5,
+      "defaults_keys": ["kategorie"],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten — einzelne Gerichte mit Name, Kategorie und Preis. Kein Lookup auf andere Entities, kein Datumspaar, keine Mengen-Kombination. Nichts berechenbar."
+    },
+    "Teilnehmer": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten — Namen und optionale Bemerkung. Kein Numerikfeld, kein Lookup, kein Datum. Nichts berechenbar."
+    },
+    "Bestellungen": {
+      "placeholders_set": 5,
+      "defaults_keys": ["bestelldatum", "status"],
+      "computed_keys": ["_bestellsumme_gesamt"],
+      "reason": "Transaktions-Entity mit multipleapplookup auf Speisekarte-Gerichte. Bestellsumme ist die Summe aller Preis-Werte der gewählten Gerichte — ARCHETYP 4 (Iteration über Multilookup-Posten). MODUS 2 mit ctx.sumOver erforderlich. bestelldatum setzt sich auf heute+Zeit (datetimeminute), status auf Offen."
+    }
+  }
+}
